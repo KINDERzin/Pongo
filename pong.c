@@ -156,9 +156,6 @@ int main() {
                for(int i = 0; i < tam_raquete; i++)
                   campo[raq2Y + i][LARGURA - 3] = '|';
             }
-         
-
-         // sleep(0.001); // Pausa o jogo por 0.1 segundos
 
          // === MOVIMENTAÇÃO BOLA ===
          // Teto e chão
@@ -220,19 +217,6 @@ int main() {
       printf("\t[3] Sair do jogo\n");
       printf("\nEscolha uma opcao: ");
       scanf("%d", &opcao);
-
-      // int aguardando_tecla = 1;
-      // while(aguardando_tecla) {
-      //    if(GetAsyncKeyState('1') & 0x8000) {
-      //       opcao = 1;
-      //       aguardando_tecla = 0;
-      //    }
-      //    else if(GetAsyncKeyState('2') & 0x8000 || GetAsyncKeyState(VK_ESCAPE) & 0x8000) {
-      //       opcao = 2;
-      //       aguardando_tecla = 0;
-      //    }
-      //    sleep(50);
-      // }
 
       switch(opcao) {
          case 1:
