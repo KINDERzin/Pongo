@@ -17,15 +17,16 @@ void inicializa_campo(char campo[ALTURA][LARGURA]) {
             if(i == 0 || i == ALTURA - 1 || j == 0 || j == LARGURA - 1) {
                campo[i][j] = '#';
             }
-            else if(i > 0 && i < ALTURA - 1 && j == LARGURA / 2) {
-               campo[i][j] = ':';
-            }
-            else if(i == ALTURA / 2 && j == LARGURA / 2) {
-               campo[i][j] = 'O';
-            }
             else {
                campo[i][j] = ' ';
             }
+            if(i > 0 && i < ALTURA - 1 && j == LARGURA / 2) {
+               campo[i][j] = ':';
+            }
+            if(i == ALTURA / 2 && j == LARGURA / 2) {
+               campo[i][j] = 'O';
+            }
+            
             
             //RAQUETE
             if((j == 2 || j == LARGURA - 3) && i >= (ALTURA / 2) - 2 && i <= (ALTURA / 2) + 1) {
@@ -47,7 +48,7 @@ int main() {
    int raq1Y, raq2Y;       // Posicao Y das raquetes
    int raq1Yant, raq2Yant; // Posicao Y anterior das raquetes
    // CONFIGS GAME
-   int fim_partida;
+   int fim_partida = 0;
    int opcao = 0;
    int placar1 = 0, placar2 = 0;
    int velocidade;
@@ -74,15 +75,14 @@ int main() {
       // Loop que mantem o game rodando
       while(!fim_partida) {
          printf("\033[?25l"); // Desabilita o cursor
-         printf("PLACAR: JOGADOR 1 [%d] X [%d] JOGADOR 2\n\n", placar1, placar2);
+         printf("\n\nPLACAR: JOGADOR 1 [%d] X [%d] JOGADOR 2", placar1, placar2);
          while (_kbhit()) {
             _getch();
          }
          printf("\033[H");
-         Sleep(velocidade * 0.001); // Pausa o jogo por 0.1 segundos
 
          // === DESENHO ===
-         //Desenha os elementos do campo  
+         // Desenha os elementos do campo  
          for(int i = 0; i < ALTURA; i++) {
             for(int j = 0; j < LARGURA; j++) {
                if(campo[i][j] == '|') {
@@ -180,8 +180,6 @@ int main() {
 
             if(velocidade > 8) velocidade -=2;
          }
-
-         
          
          // Salva a posição anterior
          posAntX = posX;
